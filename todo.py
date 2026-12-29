@@ -49,7 +49,7 @@ def mark_completed():
         number = int(input("Enter task number to mark as completed: "))
 
         if 1 <= number <= len(tasks):
-            tasks[number]["completed"] = True
+            tasks[number - 1]["completed"] = True
             save_tasks()
             print("Task marked as completed!")
         else:

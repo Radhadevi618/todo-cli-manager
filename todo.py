@@ -78,6 +78,27 @@ def delete_task():
     except ValueError:
         print("Please enter a valid number.")
 
+def search_task():
+    if not tasks:
+        print("No tasks available.")
+        return
+
+    keyword = input("Enter task name to search: ").strip().lower()
+
+    if not keyword:
+        print("Please enter a search keyword.")
+        return
+
+    found = False
+
+    for i, task in enumerate(tasks, start=1):
+        if keyword in task["task"].lower():
+            status = "Done" if task["completed"] else "Pending"
+            print(f"{i}. {task['task']} - {status}")
+            found = True
+
+    if not found:
+        print("No matching tasks found.")
 
 def main():
     load_tasks()
@@ -88,7 +109,8 @@ def main():
         print("2. View Tasks")
         print("3. Mark Task as Completed")
         print("4. Delete Task")
-        print("5. Exit")
+        print("5. Search Task")
+        print("6.Exit")
 
         choice = input("Enter your choice: ")
 
@@ -101,8 +123,10 @@ def main():
         elif choice == "4":
             delete_task()
         elif choice == "5":
-            print("Exiting application.")
-            break
+             search_task()
+        elif choice == "6":
+             print("Exiting application.")
+             break
         else:
             print("Invalid choice.")
 
